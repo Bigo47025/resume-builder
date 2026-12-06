@@ -130,6 +130,11 @@ resume-builder/
 - [pdfmake](https://github.com/bpampuch/pdfmake) 0.2 (MIT) for PDF generation and [docx](https://github.com/dolanmiu/docx) 9 (MIT) for Word export, both vendored in `assets/vendor/`.
 - Fonts under the SIL Open Font License 1.1, subset to Latin: [Inter](https://github.com/rsms/inter), [Roboto](https://github.com/googlefonts/roboto-classic), [Lato](https://www.latofonts.com/), [Source Serif 4](https://github.com/adobe-fonts/source-serif), [PT Serif](https://www.paratype.com/). License texts are in `assets/vendor/fonts/OFL-LICENSES.txt`.
 
+## Part of a free career toolkit
+
+All six run in the browser with no sign-up and cross-link in their footers:
+[Resume Builder](https://bigo47025.github.io/resume-builder/) · [Cover Letter Builder](https://bigo47025.github.io/cover-letter-builder/) · [Job Application Tracker](https://bigo47025.github.io/job-application-tracker/) · [Job Finder add-on](https://bigo47025.github.io/job-finder-extension/) · [Job Post Decoder](https://bigo47025.github.io/job-post-decoder/) · [Interview Prep Cards](https://bigo47025.github.io/interview-prep-cards/)
+
 ## License
 
 Released under the [MIT License](LICENSE).
