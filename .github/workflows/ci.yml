@@ -1,0 +1,65 @@
+# Unit tests and headless browser checks.
+# Scripts live in package.json: test, e2e, serve. No extra test framework.
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Unit and browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install Poppler
+        run: sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y poppler-utils
+
+      - name: Install the browser-test dependency
+        run: npm i --no-save puppeteer-core
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Find Chrome
+        run: |
+          chrome="$(command -v google-chrome || command -v google-chrome-stable || true)"
+          if [ -z "$chrome" ]; then
+            echo "Google Chrome is not installed on this runner." >&2
+            exit 1
+          fi
+          echo "CHROME=$chrome" >> "$GITHUB_ENV"
+
+      - name: Headless browser checks
+        run: |
+          npm run serve > /tmp/serve.log 2>&1 &
+          ready=0
+          for _ in $(seq 1 50); do
+            if curl -sf -o /dev/null http://127.0.0.1:8080/; then
+              ready=1
+              break
+            fi
+            sleep 0.2
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "Static server did not start." >&2
+            cat /tmp/serve.log >&2
+            exit 1
+          fi
+          npm run e2e
