@@ -1,5 +1,5 @@
 // Resume Builder: editor UI, storage, live preview, fit check and exports.
-import { TEMPLATES, FONTS, PAPER, ACCENTS, metrics, pageHTML, pdfDefinition, makePdf, pdfBlob, download, slug, esc, settingsWithDefaults } from './doc-engine.js';
+import { TEMPLATES, FONTS, PAPER, ACCENTS, metrics, pageHTML, pdfDefinition, makePdf, ensurePdfMake, countPages, pdfBlob, download, slug, esc, settingsWithDefaults } from './doc-engine.js';
 import { KEY, TYPES, CONTACT_FIELDS, blankResume, newItem, newSection, normalize, buildIR, dateRange } from './resume-model.js';
 import { bulletHints, summaryHints, applyVerb } from './helpers.js';
 import { sampleResume } from './sample.js';
@@ -175,13 +175,10 @@ function layoutPreview() {
 function scheduleFit() {
   clearTimeout(fitT);
   fitT = setTimeout(async () => {
-    if (!window.pdfMake) { scheduleFit(); return; }
     const seq = ++fitSeq;
     try {
-      let pages = 0;
       const ir = buildIR(data, data.settings);
-      const pdf = await makePdf(pdfDefinition(ir, ir.M, {}, n => { pages = n; }), ir.M.font, FONT_BASE);
-      await new Promise(res => pdf.getBuffer(res));
+      const pages = await countPages(ir, ir.M, FONT_BASE);
       if (seq !== fitSeq) return;
       showFit(pages);
     } catch (e) { console.warn(e); $('#fit').textContent = 'Fit check unavailable'; }
@@ -199,7 +196,7 @@ function showFit(pages) {
 async function exportPdf() {
   const btn = $('#pdfBtn'); btn.disabled = true; const old = btn.innerHTML; btn.textContent = 'Building PDF…';
   try {
-    if (!window.pdfMake) throw new Error('PDF engine still loading, try again in a second');
+    await ensurePdfMake();
     const ir = buildIR(data, data.settings), c = data.contact;
     const pdf = await makePdf(pdfDefinition(ir, ir.M, { title: `${c.name || 'Resume'} resume`, author: c.name || '', subject: 'Resume' }), ir.M.font, FONT_BASE);
     download(await pdfBlob(pdf), `${slug(c.name || 'my')}-resume.pdf`);
@@ -310,3 +307,4 @@ document.fonts?.addEventListener?.('loadingdone', () => layoutPreview());
   document.fonts?.ready.then(() => layoutPreview());
 })();
 window.__resume = { get data() { return data; }, set data(v) { data = normalize(v); renderAll(); }, buildIR, metrics };
+

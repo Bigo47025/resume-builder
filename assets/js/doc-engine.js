@@ -185,3 +185,54 @@ export function download(blob, name) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
 }
+
+// ---------- PDF engine loading and the off-thread fit check ----------
+// The 1.4 MB PDF engine is only loaded on the page when a PDF is downloaded. The fit check runs it
+// in a worker (fit-worker.js) so phones never freeze while typing; if workers are unavailable it
+// falls back to building the PDF on the page, exactly as before.
+let pdfMakeP = null;
+export function ensurePdfMake(src = 'assets/vendor/pdfmake.min.js') {
+  if (window.pdfMake) return Promise.resolve(window.pdfMake);
+  if (!pdfMakeP) pdfMakeP = new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = src;
+    s.onload = () => res(window.pdfMake);
+    s.onerror = () => { pdfMakeP = null; s.remove(); rej(new Error('PDF engine failed to load')); };
+    document.head.appendChild(s);
+  });
+  return pdfMakeP;
+}
+let fitW, fitId = 0;
+const fitWaiting = new Map();
+function fitWorker() {
+  if (fitW !== undefined) return fitW;
+  try {
+    fitW = new Worker(new URL('./fit-worker.js', import.meta.url));
+    fitW.onmessage = e => {
+      const w = fitWaiting.get(e.data.id); if (!w) return;
+      fitWaiting.delete(e.data.id);
+      if (e.data.error) w.rej(new Error(e.data.error)); else w.res(e.data.pages);
+    };
+    fitW.onerror = e => {
+      if (e.preventDefault) e.preventDefault();
+      fitW.terminate(); fitW = null;
+      for (const w of fitWaiting.values()) w.rej(new Error('fit worker failed'));
+      fitWaiting.clear();
+    };
+  } catch (e) { fitW = null; }
+  return fitW;
+}
+export async function countPages(ir, M, base) {
+  const w = fitWorker();
+  if (w) {
+    try {
+      const dd = pdfDefinition(ir, M, {});
+      delete dd.background; delete dd.footer; delete dd.pageBreakBefore; // re-added in the worker; the background does not change the page count
+      return await new Promise((res, rej) => { const id = ++fitId; fitWaiting.set(id, { res, rej }); w.postMessage({ id, dd, font: M.font, base: new URL(base, location.href).href }); });
+    } catch (e) { console.warn('Fit check: worker unavailable, checking on the page instead.', e.message); }
+  }
+  await ensurePdfMake();
+  let pages = 0;
+  const pdf = await makePdf(pdfDefinition(ir, M, {}, n => { pages = n; }), M.font, base);
+  await new Promise(r => pdf.getBuffer(r));
+  return pages;
+}

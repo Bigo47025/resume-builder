@@ -24,7 +24,8 @@ async function waitDownload(dir, ext, before) {
   const watch = p => {
     p.on('pageerror', e => problems.push('pageerror: ' + e.message));
     p.on('console', m => { if (m.type() === 'error') problems.push('console: ' + m.text()); });
-    p.on('requestfailed', r => problems.push('requestfailed: ' + r.url()));
+    // A load cancelled by a reload or navigation (net::ERR_ABORTED, e.g. the fit worker's engine) is not an error.
+    p.on('requestfailed', r => { const f = r.failure(); if (!f || f.errorText !== 'net::ERR_ABORTED') problems.push('requestfailed: ' + r.url() + (f ? ' ' + f.errorText : '')); });
     p.on('request', r => { const u = r.url(); if (!u.startsWith(base) && !/^(data|blob):/.test(u)) foreign.push(u); });
     p.on('dialog', d => d.accept());
   };

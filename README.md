@@ -45,7 +45,7 @@ All screenshots use the built-in sample resume. **Every name, company and contac
 
 - **One layout, two renderers.** The resume is turned into a small layout description (text runs, rows with right-aligned dates, rules, bullets, columns) measured in points. `doc-engine.js` renders that same description to HTML for the preview and to a [pdfmake](https://pdfmake.github.io/) document for the PDF, so spacing, fonts and line heights match.
 - **Matching line heights.** Each bundled font's line-height ratio comes from its own metrics table, and spacing settings are converted per font, so the HTML preview and the PDF wrap and space lines the same way.
-- **Honest fit check.** After each edit the app quietly builds the PDF in memory and counts its pages; that is what the “Fits on one page” badge reports. Section headings are never left alone at the bottom of a page, and a job title stays with its first bullet.
+- **Honest fit check.** After each edit the app quietly builds the PDF in memory, in a background worker so typing never stutters on phones, and counts its pages; that is what the “Fits on one page” badge reports. Section headings are never left alone at the bottom of a page, and a job title stays with its first bullet.
 - **ATS-friendly output.** Text is real text in reading order (in the two-column template the sidebar is read first, then the main column). `pdftotext` extracts every line in the automated tests.
 - **Word export** uses the [docx](https://docx.js.org/) library, loaded only when you click the button.
 
