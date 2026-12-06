@@ -126,7 +126,8 @@ resume-builder/
 ├── index.html  # the page (GitHub Pages serves it from the repo root)
 ├── LICENSE  # MIT
 ├── package.json
-└── README.md
+├── README.md
+└── ROADMAP.md  # the next three improvements, not started
 ```
 
 ## Credits and sources
