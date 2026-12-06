@@ -7,6 +7,7 @@
 **Five ATS-friendly templates, a live preview and a real text PDF. No sign-up, no watermark.**
 
 <a href="https://bigo47025.github.io/resume-builder/"><img alt="Live demo" src="https://img.shields.io/badge/Live_demo-open-4f46e5?style=for-the-badge&logo=githubpages&logoColor=white"></a>
+<a href="https://github.com/Bigo47025/resume-builder/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Bigo47025/resume-builder/ci.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=CI"></a>
 <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
 <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-3fb950?style=for-the-badge"></a>
 
@@ -76,6 +77,8 @@ python3 -m http.server 8080   # then open http://localhost:8080
 
 #### Tests
 
+GitHub Actions runs these on every push and every pull request: `npm test`, then `npm run serve` and `npm run e2e` ([workflow](https://github.com/Bigo47025/resume-builder/actions/workflows/ci.yml)).
+
 ```sh
 npm test                                   # unit tests: writing helpers, data model, every template builds a PDF definition
 npm i --no-save puppeteer-core             # once, for the browser tests
@@ -88,6 +91,9 @@ The end-to-end test exports every template at both paper sizes and checks that t
 
 ```text
 resume-builder/
+├── .github/
+│   └── workflows/
+│       └── ci.yml  # unit tests and headless Chrome checks
 ├── assets/
 │   ├── css/  # styles
 │   │   ├── app.css
@@ -120,7 +126,8 @@ resume-builder/
 ├── index.html  # the page (GitHub Pages serves it from the repo root)
 ├── LICENSE  # MIT
 ├── package.json
-└── README.md
+├── README.md
+└── ROADMAP.md  # the next three improvements, not started
 ```
 
 ## Credits and sources
