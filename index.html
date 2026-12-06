@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resume Builder: free resume maker with real PDF download</title>
+<meta name="description" content="A 100% free resume builder: no sign-up, no watermark, no paywall, no tracking. Five ATS-friendly templates, live preview, and a real text PDF (Letter or A4) plus Word export. Everything stays in your browser.">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Resume Builder: free, private, real PDF">
+<meta property="og:description" content="Fill in your info, pick one of five ATS-friendly templates, watch it update live, and download a clean text PDF. No sign-up, no watermark, nothing leaves your browser.">
+<meta property="og:url" content="https://bigo47025.github.io/resume-builder/">
+<meta property="og:image" content="https://bigo47025.github.io/resume-builder/docs/social-preview.png">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Resume Builder: free, private, real PDF">
+<meta name="twitter:description" content="Five ATS-friendly templates, live preview, text PDF and Word export. No sign-up, no watermark.">
+<meta name="twitter:image" content="https://bigo47025.github.io/resume-builder/docs/social-preview.png">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<a class="skip" href="#editor">Skip to the editor</a>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Resume Builder home">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+    <span>Resume Builder<small>Free · private · no sign-up</small></span>
+  </a>
+  <span class="spacer"></span>
+  <div class="actions">
+    <details class="menu" id="fileMenu">
+      <summary class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="hide-sm">File</span></summary>
+      <div class="menu-list" role="menu">
+        <button type="button" role="menuitem" data-act="sample">Load the sample resume</button>
+        <button type="button" role="menuitem" data-act="export-json">Save a backup (.json)</button>
+        <label role="menuitem" class="menu-file">Open a backup (.json)<input type="file" accept="application/json,.json" id="importFile" class="sr-only"></label>
+        <button type="button" role="menuitem" data-act="docx">Download Word (.docx)</button>
+        <button type="button" role="menuitem" data-act="clear" class="danger">Start over (clear everything)</button>
+      </div>
+    </details>
+    <button type="button" class="btn hide-sm" data-act="docx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Word</button>
+    <button type="button" class="btn primary" data-act="pdf" id="pdfBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg><span class="long">Download</span>PDF</button>
+  </div>
+</header>
+
+<main class="layout" id="main">
+  <div class="pane edit" id="editor" tabindex="-1" aria-label="Resume editor">
+    <div id="designCard"></div>
+    <div id="contactCard"></div>
+    <div id="summaryCard"></div>
+    <div id="sections" aria-label="Resume sections"></div>
+    <section class="card add-sec" aria-labelledby="addSecH">
+      <div class="card-b">
+        <h2 id="addSecH" class="mini-h">Add a section</h2>
+        <div class="chips" id="addSection"></div>
+      </div>
+    </section>
+    <p class="privacy-note"><strong>Your data stays here.</strong> Everything is saved in this browser only (localStorage). Nothing is uploaded, there is no account and no tracking. Use <em>File → Save a backup</em> to keep a copy.</p>
+  </div>
+
+  <div class="pane prev" aria-label="Live preview">
+    <div class="prev-bar">
+      <span id="fit" class="pill" role="status" aria-live="polite">Checking fit…</span>
+      <span class="fill" id="fillWrap" title="How full the first page is"><span class="fill-bar"><span id="fillBar"></span></span><span id="fillTxt"></span></span>
+      <span class="spacer"></span>
+      <span class="hint" id="paperTxt"></span>
+    </div>
+    <div class="prev-scroll" id="prevScroll">
+      <div class="prev-stage" id="stage"><div id="page" class="page-wrap"></div></div>
+    </div>
+  </div>
+</main>
+
+<nav class="mtabs no-print" aria-label="Switch view">
+  <button type="button" data-tab="edit" aria-pressed="true">Edit</button>
+  <button type="button" data-tab="preview" aria-pressed="false">Preview</button>
+</nav>
+
+<footer class="family">
+  <span>Free career toolkit:</span>
+  <a href="https://bigo47025.github.io/resume-builder/" aria-current="page">Resume Builder</a><span class="sep">·</span>
+  <a href="https://bigo47025.github.io/cover-letter-builder/">Cover Letter Builder</a><span class="sep">·</span>
+  <a href="https://bigo47025.github.io/job-application-tracker/">Job Application Tracker</a><span class="sep">·</span>
+  <a href="https://github.com/Bigo47025/resume-builder">Source on GitHub</a>
+  <span class="sep">·</span><span>MIT licensed, no ads, no tracking</span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/vendor/pdfmake.min.js" defer></script>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "weak": ["responsible for", "in charge of", "duties included", "tasked with", "worked on", "helped with", "helped", "assisted with", "assisted", "was involved in", "involved in", "participated in", "handled", "did", "was"],
+  "groups": {
+    "Led": ["Led", "Directed", "Managed", "Coordinated", "Mentored", "Coached", "Supervised", "Organized", "Spearheaded", "Championed"],
+    "Built": ["Built", "Created", "Designed", "Developed", "Launched", "Implemented", "Established", "Engineered", "Produced", "Introduced"],
+    "Improved": ["Improved", "Increased", "Reduced", "Streamlined", "Optimized", "Accelerated", "Cut", "Boosted", "Upgraded", "Simplified"],
+    "Analyzed": ["Analyzed", "Evaluated", "Forecasted", "Measured", "Researched", "Identified", "Audited", "Modeled", "Tested", "Tracked"],
+    "Communicated": ["Presented", "Negotiated", "Trained", "Wrote", "Persuaded", "Collaborated", "Partnered", "Advised", "Published", "Resolved"],
+    "Delivered": ["Delivered", "Achieved", "Completed", "Exceeded", "Generated", "Secured", "Won", "Saved", "Shipped", "Grew"]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "resume-builder",
+  "version": "1.0.0",
+  "description": "Free resume builder: five ATS-friendly templates, live preview, real text PDF and Word export. No sign-up, nothing leaves your browser.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node tests/helpers.test.mjs",
+    "e2e": "node tests/e2e.cjs http://127.0.0.1:8080/",
+    "serve": "python3 -m http.server 8080"
+  }
+}
